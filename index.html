@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Dinodex: T. rex a escala</title>
+<meta name="claude:search" content="Juego 3D para el navegador, en español, para niños y grandes. Recorres un claro del Cretácico como explorador, eliges tu estatura y te paras junto a un Tyrannosaurus rex a tamaño real, lo tocas para ver su ficha y juegas un minijuego de carrera de tres pistas para escapar de él. Juego educativo de dinosaurios, endless runner, exploración en tercera persona.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/juego.css">
+</head>
+<body data-s="carga">
+<canvas id="c"></canvas>
+<div id="labels"></div>
+
+<section id="titulo">
+  <h1>Dinodex</h1>
+  <p class="sub">Párate al lado de un T. rex de tamaño real, conócelo y trata de escapar de él.</p>
+  <div class="solo-listo">
+    <label for="alt">¿Cuánto mides? <output id="altv">1,40 m</output></label>
+    <input type="range" id="alt" min="0.9" max="2" step="0.01" value="1.4">
+    <p id="comp"></p>
+    <button class="btn" id="entrar">Entrar al Cretácico</button>
+  </div>
+  <p class="solo-carga" role="status">Despertando al T. rex…</p>
+</section>
+
+<div id="hud">
+  <div id="dex"><b>Dinodex</b><span id="dx1">Pistas 0 de 3</span><span id="dx2">Ficha</span><span id="dx3">Escape</span></div>
+  <div id="brujula"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l7 19-7-5-7 5z" fill="currentColor"/></svg><span></span></div>
+  <button class="btn" id="ver">Ver su ficha</button>
+  <p id="ayuda"></p>
+  <div id="palanca"><i></i></div>
+</div>
+<div id="tools">
+  <button id="ojos">Mis ojos</button>
+  <button id="son">Sonido: sí</button>
+</div>
+
+<article id="ficha" aria-label="Ficha del T. rex">
+  <header><h2>Tyrannosaurus rex</h2><p>“Rey de los lagartos tiranos”</p><button id="cerrar" aria-label="Cerrar ficha">×</button></header>
+  <div class="cuerpo">
+    <p class="tu" id="tu"></p>
+    <dl id="datos"></dl>
+    <h3>Sus superpoderes</h3>
+    <ul id="poderes"></ul>
+    <p class="fuente">Tamaño basado en “Sue”, del Field Museum. Mordida: Bates y Falkingham, 2012. Velocidad: Sellers y otros, 2017. Vista: Stevens, 2006. Los colores son imaginados.</p>
+  </div>
+  <footer><button class="btn" id="jugar">Jugar: escapa del T. rex</button></footer>
+</article>
+
+<div id="carrera">
+  <div id="espejo"><span id="dist"></span></div>
+  <div id="prog"><i></i></div>
+  <div id="cont"><span id="dientes">0</span> dientes</div>
+  <div id="preg"><p></p><div><b class="iz"></b><b class="de"></b></div></div>
+  <p id="ctrl"></p>
+</div>
+<div id="fin"><div><h2></h2><div id="estrellas"></div><p id="fint"></p><dl id="find"></dl><button class="btn" id="otra">Jugar de nuevo</button><button class="btn alt" id="volver">Volver al claro</button></div></div>
+<div id="aviso" role="status"></div>
+<div id="velo"></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/sculpt.js"></script>
+<script src="js/rex.js"></script>
+<script src="js/human.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/run.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
